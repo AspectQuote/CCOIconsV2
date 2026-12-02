@@ -1025,14 +1025,14 @@ export async function applyImageEffect(inputImage: JimpImage, filterName: filter
         usingFilter = filterName;
     }
 
-    const maxPixels = 1100 ** 2;
+    const maxPixels = 600 ** 2;
     if ((inputImage.bitmap.width * inputImage.bitmap.height) > maxPixels) {
         const scaleChange = Math.sqrt(maxPixels / (inputImage.bitmap.width * inputImage.bitmap.height));
         // console.log(`\n[Filters] Scale Change Applied. Original Pixel Count: ${inputImage.bitmap.width * inputImage.bitmap.height}\nNew Pixel Count: ${inputImage.bitmap.width * scaleChange * inputImage.bitmap.height * scaleChange}`);
         inputImage.resize({
             w: Math.ceil(inputImage.bitmap.width * scaleChange),
             h: Math.ceil(inputImage.bitmap.height * scaleChange),
-            mode: ResizeStrategy.BICUBIC
+            mode: ResizeStrategy.NEAREST_NEIGHBOR
         });
     }
 
