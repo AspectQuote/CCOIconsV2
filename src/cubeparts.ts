@@ -325,7 +325,7 @@ const baseCubeIconDirPath = `${config.sourceImagesDirectory}/cubes/`;
 
 export async function getRawCubePartPaths(cubeID: CubeID, cubeSeed: number) {
     let iconDirPath: string;
-    if ('seededIcon' in cubeSchema[cubeID] || cubeID in customSeededCubes) {
+    if (cubeSchema[cubeID].seededIcon || cubeID in customSeededCubes) {
         iconDirPath = await generatePatternedCubeParts(cubeID, cubeSeed);
     } else {
         iconDirPath = path.resolve(`${baseCubeIconDirPath}/${cubeID}`);
@@ -351,7 +351,7 @@ export async function loadStaticCubeParts(cubeID: CubeID, cubeSeed: number): Pro
     let mouthFrames: JimpImage[] = (fs.existsSync(partPaths.mouths) ? (await loadAnimatedCubeIcon(partPaths.mouths)) : nothingImage);
     let accentFrames: JimpImage[] = (fs.existsSync(partPaths.accents) ? (await loadAnimatedCubeIcon(partPaths.accents)) : nothingImage);
 
-    return await parseCubePartImagesIntoCubeParts(iconFrames, headFrames, mouthFrames, eyesFrames, accentFrames, 'seededIcon' in cubeSchema[cubeID]);
+    return await parseCubePartImagesIntoCubeParts(iconFrames, headFrames, mouthFrames, eyesFrames, accentFrames, cubeSchema[cubeID].seededIcon);
 }
 
 export function turnPrefixRenderInputsIntoHashableString(mainPrefix: PrefixID, mainPrefixStep: prefixRenderSteps, otherPrefixes: PrefixID[], otherPrefixSteps: prefixRenderSteps[], prefixSeed: number, cubeParts: cubePartDefinition, cubeID: CubeID, cubeSeed: number, iconFlags: number, shorthandSchema: shorthandIconDataSchema, ignoreMain: boolean = false) {
@@ -398,7 +398,7 @@ export function turnPrefixRenderInputsIntoHashableString(mainPrefix: PrefixID, m
     if (allPrefixTags.includes(prefixRendererTags.needsIcon)) {
         partString = `${partString},Cube:${cubeID}`;
     }
-    if ('seededIcon' in cubeSchema[cubeID] && [prefixRendererTags.needsIcon, prefixRendererTags.needsAccents, prefixRendererTags.needsHeads, prefixRendererTags.needsEyes, prefixRendererTags.needsMouths].some(tag => allPrefixTags.includes(tag))) {
+    if (cubeSchema[cubeID].seededIcon && [prefixRendererTags.needsIcon, prefixRendererTags.needsAccents, prefixRendererTags.needsHeads, prefixRendererTags.needsEyes, prefixRendererTags.needsMouths].some(tag => allPrefixTags.includes(tag))) {
         partString = `${partString},CubeSeed:${cubeSeed}`
     }
     if (usingOtherFlags.length > 0) {
