@@ -74,9 +74,6 @@ app.listen(config.serverPort, async () => {
 
     console.log(`Listening on port ${config.serverPort}`);
 
-    app.use('/static', defaultHeadersMiddleWare, express.static(path.resolve(`${config.sourceImagesDirectory}/static`)));
-    app.use('/boxes', defaultHeadersMiddleWare, express.static(path.resolve(`${config.sourceImagesDirectory}/boxes`)));
-
     app.get(`/shorthandicondata.json`, async (req, res) => {
         return res.json(cubeIconDataSchema);
     })

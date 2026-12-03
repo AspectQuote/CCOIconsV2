@@ -5467,6 +5467,7 @@ export const prefixRenderers = {
                 render: async function(parts, input, seed, cubeData, otherPrefixes, parsedRNG) {
                     const blueprintImage = new Jimp({ width: input[0].bitmap.width, height: input[0].bitmap.height, color: 0x112243ff });
 
+                    console.log('Doing Constructive Seed #'+seed);
                     const seedGen = seedrandom(`constructive${seed}`);
                     const doodles = await loadAnimatedCubeIcon(`${prefixSourceDirectory}/constructive/doodles.png`);
                     const doodleMin = 3;
@@ -5483,7 +5484,7 @@ export const prefixRenderers = {
                     }
                     const centerDeadzoneRadius = parts.icon[0].bitmap.width / 2;
                     while (doodlePositions.length < doodleCount && totalIterations < 500) {
-                        totalIterations++;
+                        // totalIterations++;
                         const newPosition = {
                             x: Math.floor(seedGen() * (blueprintImage.bitmap.width - (doodlePositionEdgeDeadzone * 2))) + doodlePositionEdgeDeadzone,
                             y: Math.floor(seedGen() * (blueprintImage.bitmap.height - (doodlePositionEdgeDeadzone * 2))) + doodlePositionEdgeDeadzone

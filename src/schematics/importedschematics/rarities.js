@@ -14,7 +14,6 @@ function constructRarityDefinition(data) {
         prefixAccentuation: data.prefixAccentuation ?? 1,
         tallyMaxFlavors: data.tallyMaxFlavors ?? ["Extremely Bugged"],
         name: data.name ?? "Rarity Name?",
-        countsTowardsSeriesCubepediaCompletion: data.countsTowardsSeriesCubepediaCompletion ?? true,
         minimumEnchantmentsAppliedWhenEnchanting: data.minimumEnchantmentsAppliedWhenEnchanting ?? 1
     };
 }
@@ -144,7 +143,6 @@ const raritySchema = {
         tallyMaxFlavors: ["Mythically Marked"],
         name: "Unreal",
         baseEnchantChance: 1 / 7,
-        countsTowardsSeriesCubepediaCompletion: false,
         minimumEnchantmentsAppliedWhenEnchanting: 3
     }),
     "divine": constructRarityDefinition({

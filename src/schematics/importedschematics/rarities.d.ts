@@ -9,7 +9,6 @@ interface RarityDefinition {
     tallyMaxFlavors: string[];
     name: string;
     baseEnchantChance: number;
-    countsTowardsSeriesCubepediaCompletion: boolean;
     minimumEnchantmentsAppliedWhenEnchanting: number;
 }
 declare const raritySchema: {
