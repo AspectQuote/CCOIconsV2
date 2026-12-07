@@ -385,8 +385,12 @@ function generateProtrudingLines(inputFrames: JimpImage[], iconFrames: JimpImage
             }
         });
 
-        frameCenterPoint.x = Math.floor(frameCenterPoint.x / framePixelDivisor);
-        frameCenterPoint.y = Math.floor(frameCenterPoint.y / framePixelDivisor);
+        if (framePixelDivisor > 0) {
+            frameCenterPoint.x = Math.floor(frameCenterPoint.x / framePixelDivisor);
+            frameCenterPoint.y = Math.floor(frameCenterPoint.y / framePixelDivisor);
+        } else {
+            // Image is blank, no point in setting a center point...
+        }
 
         centerPoints.push(frameCenterPoint);
     }
@@ -2642,7 +2646,6 @@ export const prefixRenderers = {
                         Math.round(seedGen() * (constructedPoster.bitmap.width / 5)) + 3,  // Bottom
                         Math.round(seedGen() * (constructedPoster.bitmap.width / 5)) + 3,  // Left
                     ]
-                    console.log(ripsOnEachSide);
 
                     if (seedGen() < 0.99) {
                         const ripImages = parseHorizontalSpriteSheet(await Jimp.read(`${prefixSourceDirectory}/wanted/rips.png`), 4);
@@ -5467,7 +5470,6 @@ export const prefixRenderers = {
                 render: async function(parts, input, seed, cubeData, otherPrefixes, parsedRNG) {
                     const blueprintImage = new Jimp({ width: input[0].bitmap.width, height: input[0].bitmap.height, color: 0x112243ff });
 
-                    console.log('Doing Constructive Seed #'+seed);
                     const seedGen = seedrandom(`constructive${seed}`);
                     const doodles = await loadAnimatedCubeIcon(`${prefixSourceDirectory}/constructive/doodles.png`);
                     const doodleMin = 3;

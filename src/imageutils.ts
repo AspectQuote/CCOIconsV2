@@ -419,7 +419,7 @@ export function drawLine(image: JimpImage, color: number, startPoint: { x: numbe
     let coordinateError = deltaX + deltaY;
 
     let iterations = 0;
-    while (true || iterations > 5000) {
+    while (true && iterations < 500) {
         iterations++;
         image.setPixelColor(color, currentCoordinate.x, currentCoordinate.y);
         const doubleError = 2 * coordinateError;
