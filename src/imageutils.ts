@@ -258,7 +258,7 @@ export function strokeImageWithResize(image: JimpImage, strokes: { color: number
  */
 export async function loadAnimatedCubeIcon(iconPath: string): Promise<JimpImage[]> {
     let cubeFrames: JimpImage[] = [];
-    console.log('loading animated cube icon: ', iconPath)
+    // console.log('loading animated cube icon: ', iconPath)
     if (!fs.existsSync(iconPath)) {
         // console.log(`Cube Icon Path not found!\n${path.resolve(iconPath)}`);
         return cubeFrames;
