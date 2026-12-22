@@ -5042,7 +5042,7 @@ export const prefixRenderers = {
                     const minOrnamentDistance = possibleOrnaments[0].bitmap.width;
 
                     let failsafe = 0;
-                    while (generatedOrnaments.length == 0 && failsafe < Math.pow(minOrnamentDistance, 2)) {
+                    while (generatedOrnaments.length == 0 && failsafe < 1000) {
                         const referenceAccentFrame = parts.accents[0];
                         referenceAccentFrame.scan(0, 0, referenceAccentFrame.bitmap.width, referenceAccentFrame.bitmap.height, function (x, y, idx) {
                             if (y < referenceAccentFrame.bitmap.height - 1) {
