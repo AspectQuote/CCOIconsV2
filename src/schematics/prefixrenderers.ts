@@ -5043,10 +5043,10 @@ export const prefixRenderers = {
 
                     let failsafe = 0;
                     while (generatedOrnaments.length == 0 && failsafe < 1000) {
+                        failsafe++;
                         const referenceAccentFrame = parts.accents[0];
                         referenceAccentFrame.scan(0, 0, referenceAccentFrame.bitmap.width, referenceAccentFrame.bitmap.height, function (x, y, idx) {
                             if (y < referenceAccentFrame.bitmap.height - 1) {
-                                failsafe++;
                                 if (eligibilityFunction(referenceAccentFrame, x, y)) {
                                     if (seedGen() > 0.96 && !generatedOrnaments.some(pixel => Math.sqrt(((pixel.position.x - x) ** 2) + ((pixel.position.y - y) ** 2)) < minOrnamentDistance)) {
                                         const newOrnament = possibleOrnaments[Math.floor(seedGen() * possibleOrnaments.length)].clone();
